@@ -1,6 +1,6 @@
 # my-first-pr
 
-This is a practice repositroy for lerning how to make my frist pull request on GitHub.
+This is a practice repository for learning how to make my first pull request on GitHub.
 
 ## What I'm doing here
 
@@ -11,4 +11,4 @@ This is a practice repositroy for lerning how to make my frist pull request on G
 
 ## Goal
 
-To feel comfrotable with the basic Git and GitHub workflow: branch, commit, push, and PR.
+To feel comfortable with the basic Git and GitHub workflow: branch, commit, push, and PR.
