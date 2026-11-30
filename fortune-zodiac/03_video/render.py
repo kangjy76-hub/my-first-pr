@@ -380,7 +380,23 @@ TIMELINE = [
     (scene6, [(3.0, "쥐띠·소띠는 연애에서도 말 한마디 조심!"), (2.6, "내 띠 있었나요? 댓글로 알려주세요"), (3.4, "인연은 먼저 다가가는 용기에서 시작돼요")]),
 ]
 
+LEAD, GAP, SCENE_GAP, TAIL = 0.3, 0.18, 0.4, 1.0
+def apply_voice(path):
+    lens = json.load(open(path))["lens"]; i = 0; starts = []; t = LEAD
+    for si, (fn, subs) in enumerate(TIMELINE):
+        new = []
+        for k, (_, text) in enumerate(subs):
+            last_in_scene = k == len(subs) - 1; last = last_in_scene and si == len(TIMELINE) - 1
+            d = lens[i] + (TAIL if last else SCENE_GAP if last_in_scene else GAP)
+            if i == 0: d += LEAD
+            starts.append(t); t += lens[i] + (TAIL if last else SCENE_GAP if last_in_scene else GAP)
+            new.append((d, text)); i += 1
+        TIMELINE[si] = (fn, new)
+    json.dump({"starts": starts, "total": t}, open(os.path.join(BASE, "starts.json"), "w"))
+
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1: apply_voice(sys.argv[1])
     lst = []; srt = []; t = 0.0; n = 0
     def ts(x):
         h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60
