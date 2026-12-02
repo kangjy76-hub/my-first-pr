@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>향토음식 쇼츠 키트</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#222;--sub:#666;--line:#e6dfd3;--accent:#b5531f;--btn:#2d2d2d;--btnink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#17150f;--card:#221f19;--ink:#eee;--sub:#aaa;--line:#3a352b;--accent:#e08a52;--btn:#eee;--btnink:#111}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.5rem 0}
+h2{font-size:1.25rem;margin:0 0 .5rem;color:var(--accent)}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:.95rem}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.row{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:flex-start}
+.row:first-of-type{border-top:0}
+.row .t{flex:1;min-width:0;word-break:break-word}
+.row .lbl{font-size:.8rem;color:var(--sub)}
+.copy{flex:none;background:var(--btn);color:var(--btnink);border:0;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.85rem}
+.copy.done{background:var(--accent);color:#fff}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.85rem}
+ol li{margin:.3rem 0}
+.note{font-size:.85rem;color:var(--sub)}
+</style>
+</head>
+<body>
+<main>
+<h1>🍲 향토음식의 기원 · 쇼츠 제작 키트</h1>
+<p class="note">무료 제작 흐름: 제미나이 앱으로 이미지 생성 → CapCut이나 Vrew로 나레이션(TTS)과 자막 → 9:16으로 내보내기</p>
+
+<div class="card">
+<h2>제작 순서 (무료)</h2>
+<ol>
+<li><b>이미지:</b> 제미나이 앱(gemini.google.com)에 장면별 <b>이미지 프롬프트</b>를 붙여 넣으세요. 끝에 "세로 9:16 비율로 그려줘"를 덧붙이면 좋아요. 무료 계정은 하루 생성 횟수에 한도가 있을 수 있습니다.</li>
+<li><b>나레이션:</b> CapCut의 '텍스트 → 텍스트 음성 변환'이나 Vrew의 AI 목소리에 <b>전체 나레이션</b>을 붙여 넣으세요. 직접 녹음해도 좋아요.</li>
+<li><b>편집:</b> 이미지를 장면 순서대로 4~5초씩 놓고, 확대/패닝 효과를 넣으세요. 자동 자막을 켜면 자막이 생깁니다.</li>
+<li><b>업로드:</b> 제목, 설명, 해시태그, 고정 댓글을 복사해서 붙여 넣으세요.</li>
+</ol>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div id="ep"></div>
+</main>
+
+<script>
+const EP=[
+{name:"1편 홍어",
+script:["냄새만 맡아도 눈물이 나는 생선이 있습니다. 그런데 사람들은 이걸 일부러 삭혀서 먹어요.","때는 1363년 고려 공민왕 때입니다. 남해 섬마을에 왜구가 끊임없이 쳐들어오자, 나라는 흑산도 일대 주민들을 섬 밖으로 옮기기로 합니다.","섬사람들이 옮겨 간 곳은 영산강 하류의 포구였어요. 고향 섬 이름을 따서 이곳을 '영산포'라고 부르게 됐다고 전해집니다.","그 뒤로도 사람들은 흑산도 바다에서 홍어를 잡았습니다. 그런데 뱃길로 며칠을 오는 동안 홍어가 저절로 삭아 버렸어요. 버리기 아까워 한 점 먹어 봤더니, 의외로 별미였다는 이야기가 전해집니다.","이건 썩은 게 아니었어요. 홍어 몸속의 요소가 암모니아로 바뀌면서 오히려 부패를 막아 준 겁니다.","조선의 학자 정약전도 『자산어보』에 \"나주 사람들은 삭힌 홍어를 즐긴다\"라는 취지로 적었습니다. 전쟁과 피란이 만든 맛, 바로 홍어입니다. 다음 편은 바다 없는 안동의 간고등어예요."],
+prompts:["Close-up of sliced fermented skate (hongeo) on a white plate, visible pungent vapor rising, a Korean man wincing with teary eyes in background, dramatic lighting, cinematic, vertical 9:16","14th century Goryeo-era Korean island village at dusk, pirate ships approaching on the sea, villagers looking alarmed, traditional thatched houses, painterly historical illustration, vertical 9:16","Korean villagers in Goryeo-era clothing carrying bundles onto wooden boats, leaving an island, misty sea, melancholic mood, historical illustration, vertical 9:16","Old riverside port on the Yeongsan River in Korea, wooden fishing boats docked, traditional village, warm morning light, historical illustration, vertical 9:16","Wooden boat sailing for days on open sea, large skate fish piled in the hold covered with straw, fisherman resting, time-lapse feeling, historical illustration, vertical 9:16","Old Korean fisherman cautiously tasting a piece of fermented skate, surprised delighted expression, other fishermen watching curiously, warm humorous mood, vertical 9:16","Infographic style illustration: skate fish silhouette with arrows showing urea turning into ammonia, molecules floating, clean modern design, Korean food science, vertical 9:16","Joseon-era scholar writing with a brush on an old book by candlelight, a skate fish sketch on the page, island exile hut setting, vertical 9:16","Modern Korean table with hongeo samhap (fermented skate, boiled pork, aged kimchi) and a bowl of makgeolli, cozy warm restaurant, appetizing, vertical 9:16"],
+title:"썩은 생선을 왜 먹냐고요? 홍어의 충격적인 기원",
+desc:"냄새는 지독한데 사람들은 일부러 삭혀 먹는 홍어. 그 시작에는 고려 말 왜구를 피해 섬을 떠난 사람들의 이야기가 있습니다. #향토음식의기원 시리즈 1편\n※ 삭힌 홍어의 시작에 관한 이야기는 전승이며, 1363년 주민 이주와 『자산어보』 기록은 문헌을 바탕으로 했습니다.",
+tags:"#홍어 #삭힌홍어 #영산포 #흑산도 #향토음식 #음식의기원 #음식역사 #자산어보 #한국음식 #쇼츠",
+pin:"여러분은 홍어 드실 수 있나요? 🐟 다음에 듣고 싶은 지역 음식을 댓글로 남겨 주세요!"},
+{name:"2편 안동 간고등어",
+script:["바다가 하나도 없는 안동이 대한민국 고등어의 대명사가 됐습니다. 어떻게 된 걸까요?","냉장고가 없던 시절, 안동 사람들은 가장 가까운 바다인 영덕 강구항에서 고등어를 사 왔어요. 거리는 80여 킬로미터인데, 높은 고개를 넘어 걸어가면 꼬박 하루가 넘게 걸렸습니다.","고등어는 금방 상하는 생선이에요. 산을 넘는 동안 고등어는 점점 상해 갔습니다.","그래서 안동에 닿기 직전, 임동 챗거리장터에서 배를 갈라 소금을 듬뿍 쳤어요. 이 일을 하던 사람들을 '간잽이'라고 불렀습니다.","그런데 상하기 직전까지 바람과 볕에 숙성된 고등어에 소금이 배자, 오히려 더 맛있어졌다고 해요. 먼 길이 맛의 비결이 된 겁니다.","그 장터는 지금 임하댐 물속에 잠겼지만, 맛은 '안동간고등어'라는 이름으로 남았습니다. 다음 편은 이름부터 반전인 영덕 대게예요."],
+prompts:["Korean inland mountain town Andong surrounded by mountains with no sea in sight, a big glossy grilled mackerel floating in the sky above it, surreal humorous concept, cinematic, vertical 9:16","Old Korean fishing port Ganggu in Yeongdeok, early 20th century, fishermen unloading fresh mackerel from wooden boats, morning sea light, historical illustration, vertical 9:16","Korean peddlers in traditional clothes carrying A-frame jige loaded with mackerel, climbing a steep mountain pass, long winding dirt road, sweat and fatigue, historical illustration, vertical 9:16","Close-up of mackerel bundles on a peddler's back under the hot sun, flies buzzing, worried peddler glancing back, tense mood, historical illustration, vertical 9:16","Busy traditional Korean village market at dusk, a skilled salter (ganjaebi) gutting mackerel and rubbing coarse salt into them, onlookers watching, warm lantern light, vertical 9:16","Close-up of weathered hands sprinkling coarse sea salt into split mackerel belly, salt crystals flying, dramatic side lighting, vertical 9:16","Andong family at a traditional Korean dinner table tasting salted mackerel, surprised happy expressions, rice and side dishes, cozy hanok interior, vertical 9:16","Calm wide dam lake in Korean mountains, faint ghostly image of an old market village beneath the water surface, nostalgic mood, vertical 9:16","Modern golden grilled Andong salted mackerel (gan-godeungeo) on a plate with rice and kimchi, steam rising, appetizing food photography, vertical 9:16"],
+title:"바다 없는 안동이 고등어로 유명한 이유",
+desc:"바다가 없는 안동이 어떻게 고등어의 도시가 됐을까요? 영덕에서 고개를 넘어 하루 넘게 걸리던 길, 그리고 그 길이 만든 맛. #향토음식의기원 시리즈 2편\n※ 운반 경로와 숙성에 관한 이야기는 지역 전승과 언론 자료를 바탕으로 했습니다.",
+tags:"#안동간고등어 #간고등어 #안동 #영덕 #간잽이 #향토음식 #음식의기원 #음식역사 #한국음식 #쇼츠",
+pin:"간고등어 하면 '한 손'이죠! 한 손이 몇 마리인지 아시나요? 정답은 댓글로 🐟"},
+{name:"3편 영덕 대게",
+script:["대게가 '큰 게'라서 대게라고요? 땡, 틀렸습니다.","대게의 '대'는 대나무를 뜻해요. 길게 쭉 뻗은 다리가 대나무 마디처럼 생겨서 붙은 이름이라는 게 정설입니다.","영덕에는 고려를 세운 왕건이 견훤과 싸워 이긴 뒤 축산면 차유마을에 들렀다는 전설이 있어요. 영덕 사람들은 이 이야기에서 영덕대게가 시작됐다고 봅니다.","그런데 바로 위 울진에서는 \"원조는 우리\"라고 말해요. 대게가 잡히는 바다는 오히려 울진 앞바다인데, 예전에 동해안 대게가 모두 영덕으로 모였다가 전국으로 팔려 나가서 영덕대게라는 이름이 붙었다는 겁니다.","그래서 지금은 영덕에도, 울진에도 '대게 원조마을' 비석이 따로 서 있습니다. 원조를 가릴 기록이 없어서 논쟁은 아직도 진행 중이에요.","여러분 생각에 원조는 영덕일까요, 울진일까요? 댓글로 투표해 주세요. 다음 편은 순두부에 바닷물을 넣은 강릉 초당순두부예요."],
+prompts:["A giant snow crab towering over a tiny fishing village, big red \"X\" mark beside it, playful quiz-show style, bright colors, vertical 9:16","Split composition: long straight legs of a snow crab on the left, green bamboo stalks with joints on the right, visually matching shapes, clean minimal style, vertical 9:16","Goryeo dynasty founder king in royal armor arriving at a small Korean seaside village around 930 AD, villagers bowing, offering steamed crabs, historical painterly illustration, vertical 9:16","Quiet traditional Korean fishing village on the East Sea coast, rocky shore, small boats, monument stone reading \"원조마을\", soft morning light, vertical 9:16","Two Korean fishermen from neighboring towns facing each other, each holding a big snow crab proudly, friendly rivalry, comic illustration style, vertical 9:16","Old Ganggu port in Yeongdeok, mid 20th century, crates of snow crabs being loaded onto trucks, busy workers, vintage photo style, vertical 9:16","Two stone monuments on separate coastlines labeled Yeongdeok and Uljin, split screen, East Sea waves behind each, documentary style, vertical 9:16","Freshly steamed snow crabs (daege) on a table with crab meat and rice mixed in the shell, steam rising, appetizing food photography, vertical 9:16","Split screen with a crab on each side, left labeled 영덕, right labeled 울진, vote buttons, YouTube shorts style graphic, vertical 9:16"],
+title:"대게가 '큰 게'라서 대게? 다 틀렸습니다",
+desc:"대게의 '대'는 크다는 뜻이 아니라 대나무였습니다. 그리고 지금도 이어지는 영덕과 울진의 원조 논쟁까지. #향토음식의기원 시리즈 3편\n※ 왕건 전설과 원조마을은 지역 전승과 지자체 지정을 바탕으로 한 내용입니다.",
+tags:"#영덕대게 #대게 #울진대게 #영덕 #울진 #향토음식 #음식의기원 #음식역사 #한국음식 #쇼츠",
+pin:"🦀 대게 원조는 어디일까요?\n영덕이라면 👍 / 울진이라면 ❤️\n(포항 구룡포도 대게로 유명하다는 건 비밀…)"},
+{name:"4편 강릉 초당순두부",
+script:["강릉 초당순두부, 허균 아버지가 만들었다는 이야기 들어 보셨죠? 그런데 그 이야기에는 증거가 없습니다.","허균과 허난설헌의 아버지 허엽은 호가 '초당'이었어요. 그가 강릉에서 바닷물로 두부를 굳혀 초당두부가 됐다는 이야기가 널리 퍼져 있습니다.","그런데 한국민족문화대백과사전을 보면, 이 이야기를 뒷받침하는 문헌 기록은 없다고 해요.","초당두부를 실제로 유명하게 만든 건 마을 어머니들이었습니다. 살림이 어려웠던 시절, 가족들은 밤새 두부를 만들었고 여성들은 그 두부를 대야에 이고 강릉 시내까지 걸어가 팔았어요.","그리고 초당두부의 진짜 비밀은 따로 있어요. 간수 대신 동해 바닷물로 두부를 굳혀서 맛이 부드럽고 고소합니다.","양반의 전설보다 더 대단한 건, 새벽마다 두부를 이고 걷던 어머니들이었던 거죠. 다음 편은 버려지던 생선이 명물이 된 마산 아귀찜이에요."],
+prompts:["A bowl of soft white sundubu (Chodang soft tofu) in a stone bowl, a giant red question mark rising from the steam, mysterious documentary style, vertical 9:16","Joseon dynasty scholar-official in traditional robes and gat hat, dignified, standing in a hanok courtyard in Gangneung, portrait style historical illustration, vertical 9:16","Joseon scholar pouring seawater into a pot of soy milk by the sea, pine forest background, dreamy soft-focus legend style, sepia tone, vertical 9:16","Old encyclopedia book opened with a magnifying glass, a large stamp reading \"근거 없음\" over a page, dramatic lighting, vertical 9:16","Korean rural family making tofu at night in a small traditional kitchen, steaming iron cauldron, mother stirring soy milk, warm firelight, nostalgic, vertical 9:16","Korean village women at dawn carrying large basins of tofu on their heads, walking along a pine-lined country road toward the city, misty morning, emotional, vertical 9:16","Clear East Sea water being scooped into a wooden bucket on a sandy beach, pine trees of Gangneung behind, bright clean light, vertical 9:16","Close-up of soy milk curdling into soft white tofu clouds in a pot, gentle steam, macro food photography, vertical 9:16","Modern Chodang sundubu set meal: bowl of white soft tofu, block tofu, side dishes, in a cozy Gangneung restaurant, appetizing, vertical 9:16"],
+title:"초당순두부 허엽 기원설, 사실은 근거가 없다?",
+desc:"허균의 아버지 허엽이 만들었다고 알려진 초당순두부. 하지만 그 이야기에는 문헌 근거가 없습니다. 초당두부를 진짜 유명하게 만든 사람들의 이야기. #향토음식의기원 시리즈 4편\n※ 한국민족문화대백과사전과 언론 보도를 바탕으로 했습니다.",
+tags:"#초당순두부 #초당두부 #강릉 #강릉맛집 #허엽 #향토음식 #음식의기원 #음식역사 #한국음식 #쇼츠",
+pin:"초당두부가 허엽 선생 이야기에서 왔다고 알고 계셨던 분? 🙋 강릉 가면 꼭 먹는 순두부 맛집도 공유해 주세요!"},
+{name:"5편 마산 아귀찜",
+script:["아귀찜은 어부들이 버리던 생선으로 만들었다? 이 이야기, 반은 틀렸습니다.","1960년대 마산 오동동, 장어국을 팔던 '혹부리 할머니'가 선창에 버려진 아귀를 주워 된장과 고추장, 콩나물을 넣고 쪄 낸 게 아귀찜의 시작이라고 알려져 있어요.","그런데 음식사 연구자들의 말은 달라요. 아귀는 예부터 탕으로 끓여 먹던 귀한 생선이었고, 버려졌다는 이야기는 근거 없이 여기저기 옮겨진 것이라는 거죠.","그렇다면 마산 아귀찜만의 특별한 점은 뭘까요? 바로 말린 아귀예요. 바닷바람에 꾸덕하게 말린 아귀로 찜을 만들어서, 쫄깃하고 씹는 맛이 살아 있습니다.","이 맛이 1970년대 서울로 올라갔고, 1982년 마산에서 전국체전이 열리면서 전국에 알려졌다고 해요.","지금도 오동동에는 아귀찜 거리가 남아 있습니다. 여러분은 생아귀파인가요, 건아귀파인가요? 다음 편은 전쟁이 만든 찌개, 의정부 부대찌개예요."],
+prompts:["A spicy braised monkfish dish (agujjim) with bean sprouts on a big plate, a half-torn \"버려진 생선?\" label beside it, quiz style dramatic lighting, vertical 9:16","1960s Korean harbor town Masan, small thatched-roof eatery near the dock, fishing boats, vintage film photo style, vertical 9:16","Elderly Korean woman in 1960s clothes picking up a large ugly monkfish from the dock, curious expression, warm nostalgic sepia illustration, vertical 9:16","Old Korean kitchen, an elderly woman steaming monkfish with soybean paste, red chili paste and bean sprouts in a big iron pot, steam and firelight, vertical 9:16","Modern Korean food historian professor in a library holding an old book, shaking finger \"no\" gesture, documentary interview style, vertical 9:16","Traditional Korean table with a clear monkfish soup (agu-tang) served in a brass bowl, respectful dignified setting, Joseon-style painting, vertical 9:16","Rows of monkfish hanging and drying on wooden racks by the sea, salty breeze, harbor background, bright daylight, documentary photo, vertical 9:16","1982 Korean national sports festival in Masan, stadium with flags and crowds, retro 1980s photo style, vertical 9:16","Masan Odong-dong agujjim street at night, rows of restaurants with neon signs, a steaming plate of dried-monkfish braise in foreground, vertical 9:16"],
+title:"아귀는 버려지던 생선? 반은 틀렸습니다",
+desc:"\"어부들이 버리던 아귀로 만든 음식\"으로 알려진 아귀찜. 하지만 음식사 연구자의 이야기는 다릅니다. 마산 아귀찜의 진짜 비밀, 건아귀. #향토음식의기원 시리즈 5편\n※ 혹부리 할머니 이야기는 구전이며, 언론 보도와 연구자 인터뷰를 바탕으로 했습니다.",
+tags:"#아귀찜 #아구찜 #마산아귀찜 #오동동 #창원 #마산 #향토음식 #음식의기원 #음식역사 #쇼츠",
+pin:"🐟 생아귀파 vs 건아귀파, 여러분의 선택은?\n생아귀 👍 / 건아귀 ❤️"}
+];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>");
+const store=[];
+function row(label,text,mono){store.push(text);const i=store.length-1;
+ return `<div class="row"><div class="t"><div class="lbl">${label}</div>${mono?"<code>"+esc(text)+"</code>":esc(text)}</div><button class="copy" data-i="${i}">복사</button></div>`;}
+function show(n){store.length=0;const e=EP[n];
+ document.querySelectorAll("#tabs button").forEach((b,i)=>b.classList.toggle("on",i===n));
+ let h=`<div class="card"><h2>${e.name}</h2><h3>🎙️ 전체 나레이션 (TTS에 한 번에 붙여 넣기)</h3>${row("전체 대본",e.script.join("\n"))}<h3>📝 구간별 대본 (자막·타이밍용)</h3>`;
+ e.script.forEach((s,i)=>h+=row(`구간 ${i+1}`,s));
+ h+=`</div><div class="card"><h3>🖼️ 장면별 이미지 프롬프트 (제미나이 앱에 붙여 넣기)</h3>`;
+ e.prompts.forEach((p,i)=>h+=row(`장면 ${i+1}`,p,true));
+ h+=`</div><div class="card"><h3>📤 업로드 정보</h3>${row("제목",e.title)}${row("설명란",e.desc)}${row("해시태그",e.tags)}${row("고정 댓글",e.pin)}</div>`;
+ document.getElementById("ep").innerHTML=h;
+ try{localStorage.setItem("ep",n)}catch(_){}}
+document.getElementById("tabs").innerHTML=EP.map((e,i)=>`<button data-n="${i}">${e.name}</button>`).join("");
+document.getElementById("tabs").onclick=ev=>{const n=ev.target.dataset.n;if(n!==undefined)show(+n)};
+document.getElementById("ep").onclick=async ev=>{const b=ev.target.closest(".copy");if(!b)return;
+ const t=store[+b.dataset.i];
+ try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
+ b.textContent="복사됨 ✓";b.classList.add("done");setTimeout(()=>{b.textContent="복사";b.classList.remove("done")},1500)};
+let start=0;try{start=+(localStorage.getItem("ep")||0)}catch(_){}
+show(start>=0&&start<EP.length?start:0);
+</script>
+</body>
+</html>
